@@ -31,7 +31,7 @@
     "phpstan/phpstan-nette": "^1.1.0",
     "phpstan/phpstan-deprecation-rules": "^1.1.0",
     "nette/di": "^3.0.0",
-    "nette/utils": "^3.0.0"
+    "nette/utils": "^3.0.0 || ^4.0.0"
   },
   "suggest": {
     "nette/di": "For GopayExtension"
