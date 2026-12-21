@@ -5,12 +5,13 @@
  */
 
 use Contributte\GopayInline\Http\Request;
+use Contributte\Tester\Toolkit;
 use Tester\Assert;
 
 require __DIR__ . '/../../../bootstrap.php';
 
 // Empty request
-test(function (): void {
+Toolkit::test(function (): void {
 	$r = new Request();
 
 	Assert::null($r->getUrl());
@@ -19,7 +20,7 @@ test(function (): void {
 	Assert::equal([], $r->getOpts());
 });
 // Simple request
-test(function (): void {
+Toolkit::test(function (): void {
 	$r = new Request();
 	$r->setData($data = ['foo' => 'bar']);
 	$r->setHeaders($headers = ['foo1' => 'bar1']);
@@ -33,7 +34,7 @@ test(function (): void {
 });
 
 // Append headers/opts
-test(function (): void {
+Toolkit::test(function (): void {
 	$r = new Request();
 
 	Assert::equal([], $r->getHeaders());

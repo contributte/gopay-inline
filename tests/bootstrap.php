@@ -1,6 +1,6 @@
 <?php declare(strict_types = 1);
 
-use Tester\Environment;
+use Contributte\Tester\Environment;
 use Tester\Helpers;
 
 if (@!include __DIR__ . '/../vendor/autoload.php') {
@@ -9,8 +9,7 @@ if (@!include __DIR__ . '/../vendor/autoload.php') {
 }
 
 // Configure environment
-Environment::setup();
-date_default_timezone_set('Europe/Prague');
+Environment::setup(__DIR__);
 
 define('TMP_DIR', __DIR__ . '/tmp');
 define('TEMP_DIR', TMP_DIR . '/tests/' . getmypid() . '/' . md5(uniqid((string) microtime(true), true) . mt_rand(0, 20) . microtime()));

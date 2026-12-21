@@ -13,6 +13,7 @@ use Contributte\GopayInline\Http\Http;
 use Contributte\GopayInline\Http\Request;
 use Contributte\GopayInline\Http\Response;
 use Contributte\GopayInline\Service\AbstractService;
+use Contributte\Tester\Toolkit;
 use Mockery;
 use RuntimeException;
 use Tester\Assert;
@@ -34,7 +35,7 @@ class DummyService extends AbstractService
 }
 
 // No token
-test(function (): void {
+Toolkit::test(function (): void {
 	$client = Mockery::namedMock('Client1', Client::class);
 	$client->shouldReceive('hasToken')->andReturn(false);
 	$client->shouldReceive('authenticate')->andThrow(RuntimeException::class);
@@ -48,7 +49,7 @@ test(function (): void {
 });
 
 // Simple get
-test(function (): void {
+Toolkit::test(function (): void {
 	/** @var Request $request */
 	$request = null;
 
@@ -69,7 +70,7 @@ test(function (): void {
 });
 
 // Simple post
-test(function (): void {
+Toolkit::test(function (): void {
 	/** @var Request $request */
 	$request = null;
 
@@ -91,7 +92,7 @@ test(function (): void {
 });
 
 // Invalid method
-test(function (): void {
+Toolkit::test(function (): void {
 	/** @var Request $request */
 	$request = null;
 

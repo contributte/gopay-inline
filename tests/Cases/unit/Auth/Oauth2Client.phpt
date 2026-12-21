@@ -9,12 +9,13 @@ use Contributte\GopayInline\Client;
 use Contributte\GopayInline\Exception\AuthorizationException;
 use Contributte\GopayInline\Http\HttpClient;
 use Contributte\GopayInline\Http\Response;
+use Contributte\Tester\Toolkit;
 use Tester\Assert;
 
 require __DIR__ . '/../../../bootstrap.php';
 
 // Simple
-test(function (): void {
+Toolkit::test(function (): void {
 	$client = Mockery::namedMock('Client1', Client::class);
 	$client->shouldReceive('getClientId')->andReturn('1');
 	$client->shouldReceive('getClientSecret')->andReturn('2');
@@ -34,7 +35,7 @@ test(function (): void {
 });
 
 // cURL error
-test(function (): void {
+Toolkit::test(function (): void {
 	$client = Mockery::namedMock('Client2', Client::class);
 	$client->shouldReceive('getClientId')->andReturn(1);
 	$client->shouldReceive('getClientSecret')->andReturn(2);
@@ -53,7 +54,7 @@ test(function (): void {
 });
 
 // Gopay error
-test(function (): void {
+Toolkit::test(function (): void {
 	$client = Mockery::namedMock('Client3', Client::class);
 	$client->shouldReceive('getClientId')->andReturn(1);
 	$client->shouldReceive('getClientSecret')->andReturn(2);

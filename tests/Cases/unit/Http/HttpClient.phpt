@@ -9,12 +9,13 @@ use Contributte\GopayInline\Http\HttpClient;
 use Contributte\GopayInline\Http\Io;
 use Contributte\GopayInline\Http\Request;
 use Contributte\GopayInline\Http\Response;
+use Contributte\Tester\Toolkit;
 use Tester\Assert;
 
 require __DIR__ . '/../../../bootstrap.php';
 
 // FALSE response
-test(function (): void {
+Toolkit::test(function (): void {
 	$response = new Response();
 	$response->setError('Error');
 
@@ -29,7 +30,7 @@ test(function (): void {
 });
 
 // Error response
-test(function (): void {
+Toolkit::test(function (): void {
 	$error = (object) ['error_code' => 500, 'scope' => 'S', 'field' => 'F', 'message' => 'M'];
 	$io = Mockery::mock(Io::class);
 	$io->shouldReceive('call')->andReturnUsing(function () use ($error) {
@@ -47,7 +48,7 @@ test(function (): void {
 });
 
 // Success response
-test(function (): void {
+Toolkit::test(function (): void {
 	$data = ['a' => 'b'];
 	$io = Mockery::mock(Io::class);
 	$io->shouldReceive('call')->andReturnUsing(function () use ($data) {

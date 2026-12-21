@@ -14,12 +14,13 @@ use Contributte\GopayInline\Http\Request;
 use Contributte\GopayInline\Http\Response;
 use Contributte\GopayInline\Service\AccountsService;
 use Contributte\GopayInline\Service\PaymentsService;
+use Contributte\Tester\Toolkit;
 use Tester\Assert;
 
 require __DIR__ . '/../../bootstrap.php';
 
 // Default Auth/Http
-test(function (): void {
+Toolkit::test(function (): void {
 	$config = new Config('1', '2', '3');
 	$mock = Mockery::mock(Client::class, [$config])
 		->makePartial()
@@ -30,7 +31,7 @@ test(function (): void {
 });
 
 // Token
-test(function (): void {
+Toolkit::test(function (): void {
 	$config = new Config('1', '2', '3');
 	$client = new Client($config);
 
@@ -46,7 +47,7 @@ test(function (): void {
 });
 
 // Services
-test(function (): void {
+Toolkit::test(function (): void {
 	$config = new Config('1', '2', '3');
 	$client = new Client($config);
 
@@ -58,7 +59,7 @@ test(function (): void {
 });
 
 // Services (same service)
-test(function (): void {
+Toolkit::test(function (): void {
 	$config = new Config('1', '2', '3');
 	$client = new Client($config);
 
@@ -80,7 +81,7 @@ test(function (): void {
 });
 
 // Call without token
-test(function (): void {
+Toolkit::test(function (): void {
 	$config = new Config('1', '2', '3');
 	$client = new Client($config);
 
@@ -90,7 +91,7 @@ test(function (): void {
 });
 
 // Auth
-test(function (): void {
+Toolkit::test(function (): void {
 	$config = new Config('1', '2', '3');
 	$client = new Client($config);
 	$token = '12345';
@@ -109,7 +110,7 @@ test(function (): void {
 });
 
 // Request
-test(function (): void {
+Toolkit::test(function (): void {
 	$config = new Config('1', '2', '3');
 	$client = new Client($config);
 	$client->setToken(12345);

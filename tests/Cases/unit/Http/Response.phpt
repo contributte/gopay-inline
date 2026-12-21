@@ -5,12 +5,13 @@
  */
 
 use Contributte\GopayInline\Http\Response;
+use Contributte\Tester\Toolkit;
 use Tester\Assert;
 
 require __DIR__ . '/../../../bootstrap.php';
 
 // Empty response
-test(function (): void {
+Toolkit::test(function (): void {
 	$r = new Response();
 
 	Assert::null($r->getCode());
@@ -23,7 +24,7 @@ test(function (): void {
 });
 
 // Simple response
-test(function (): void {
+Toolkit::test(function (): void {
 	$r = new Response();
 
 	$r->setData($data = ['a' => 'b']);
@@ -41,7 +42,7 @@ test(function (): void {
 });
 
 // Array access
-test(function (): void {
+Toolkit::test(function (): void {
 	$r = new Response();
 	$r->setData($data = ['a' => 'b']);
 
@@ -65,7 +66,7 @@ test(function (): void {
 });
 
 // Countable
-test(function (): void {
+Toolkit::test(function (): void {
 	$r = new Response();
 	Assert::count(0, $r);
 
@@ -74,14 +75,14 @@ test(function (): void {
 });
 
 // Iterator
-test(function (): void {
+Toolkit::test(function (): void {
 	$r = new Response();
 	$r->setData($data = ['a' => 'b']);
 	Assert::equal($data, iterator_to_array($r));
 });
 
 // Magic methods
-test(function (): void {
+Toolkit::test(function (): void {
 	$r = new Response();
 	$r->setCode($code = 200);
 	$r->setData($data = ['a' => 'b']);

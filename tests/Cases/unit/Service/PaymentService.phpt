@@ -18,13 +18,14 @@ use Contributte\GopayInline\Config;
 use Contributte\GopayInline\Http\Http;
 use Contributte\GopayInline\Http\Response;
 use Contributte\GopayInline\Service\PaymentsService;
+use Contributte\Tester\Toolkit;
 use Money\Money;
 use Tester\Assert;
 
 require __DIR__ . '/../../../bootstrap.php';
 
 // Fill payment target
-test(function (): void {
+Toolkit::test(function (): void {
 	$client = new Client(new Config('1', '2', '3'));
 
 	$paymentTypes = [
@@ -49,7 +50,7 @@ test(function (): void {
 });
 
 // Fill recurring payment target
-test(function (): void {
+Toolkit::test(function (): void {
 	$client = new Client(new Config('1', '2', '3'));
 	$recurrencePaymentId = 'abcdefghijklmno';
 
@@ -66,7 +67,7 @@ test(function (): void {
 });
 
 // Verify payment
-test(function (): void {
+Toolkit::test(function (): void {
 	$urlRef = null;
 	$service = Mockery::mock(PaymentsService::class)
 		->makePartial()
@@ -91,7 +92,7 @@ test(function (): void {
 });
 
 // Payment instruments
-test(function (): void {
+Toolkit::test(function (): void {
 	$client = new Client(new Config('1', '2', '3'));
 	$client->setToken('12345');
 
@@ -120,7 +121,7 @@ test(function (): void {
 });
 
 // No-fill payment target
-test(function (): void {
+Toolkit::test(function (): void {
 	$client = new Client(new Config('1', '2', '3'));
 	$payment = new Payment();
 	$payment->setAmount(Money::CZK(100));
@@ -139,7 +140,7 @@ test(function (): void {
 });
 
 // Refund payment
-test(function (): void {
+Toolkit::test(function (): void {
 	$client = new Client(new Config('1', '2', '3'));
 	$service = Mockery::mock(PaymentsService::class, [$client])
 		->makePartial()
@@ -152,7 +153,7 @@ test(function (): void {
 });
 
 // Refund payment when EET is defined, see https://doc.gopay.com/cs/#refundace-platby-(storno)24
-test(function (): void {
+Toolkit::test(function (): void {
 	$item = new Item();
 	$item->setType(PaymentType::ITEM);
 	$item->setName('lodicky');
@@ -205,7 +206,7 @@ test(function (): void {
 });
 
 // Get EET receipts
-test(function (): void {
+Toolkit::test(function (): void {
 	$client = new Client(new Config('1', '2', '3'));
 	$service = Mockery::mock(PaymentsService::class, [$client])
 		->makePartial()
@@ -218,7 +219,7 @@ test(function (): void {
 });
 
 // Capture payment
-test(function (): void {
+Toolkit::test(function (): void {
 	$client = new Client(new Config('1', '2', '3'));
 	$response = new Response();
 	$response->setData([
@@ -236,7 +237,7 @@ test(function (): void {
 });
 
 // Cancel recurrent payment
-test(function (): void {
+Toolkit::test(function (): void {
 	$client = new Client(new Config('1', '2', '3'));
 	$response = new Response();
 	$response->setData([

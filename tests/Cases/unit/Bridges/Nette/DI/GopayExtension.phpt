@@ -6,6 +6,7 @@
 
 use Contributte\GopayInline\Bridges\Nette\DI\GopayExtension;
 use Contributte\GopayInline\Client;
+use Contributte\Tester\Toolkit;
 use Nette\DI\Compiler;
 use Nette\DI\Container;
 use Nette\DI\ContainerLoader;
@@ -15,7 +16,7 @@ use Tester\Assert;
 require __DIR__ . '/../../../../../bootstrap.php';
 
 // Create container
-test(function (): void {
+Toolkit::test(function (): void {
 	Assert::throws(function (): void {
 		$loader = new ContainerLoader(TEMP_DIR);
 		$loader->load(function (Compiler $compiler): void {
@@ -25,7 +26,7 @@ test(function (): void {
 });
 
 // Configuration (pass parameters DEVELOPMENT)
-test(function (): void {
+Toolkit::test(function (): void {
 	$loader = new ContainerLoader(TEMP_DIR);
 	$class = $loader->load(function (Compiler $compiler): void {
 		$compiler->addConfig(['gopay' => ['goId' => '1', 'clientId' => '2', 'clientSecret' => '3']]);
@@ -43,7 +44,7 @@ test(function (): void {
 });
 
 // Configuration (pass parameters PRODUCTION)
-test(function (): void {
+Toolkit::test(function (): void {
 	$loader = new ContainerLoader(TEMP_DIR);
 	$class = $loader->load(function (Compiler $compiler): void {
 		$compiler->addConfig(['gopay' => ['goId' => '11', 'clientId' => '22', 'clientSecret' => '33', 'test' => false]]);

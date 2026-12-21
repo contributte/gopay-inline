@@ -5,12 +5,13 @@
  */
 
 use Contributte\GopayInline\Api\Token;
+use Contributte\Tester\Toolkit;
 use Tester\Assert;
 
 require __DIR__ . '/../../../bootstrap.php';
 
 // Simple token
-test(function (): void {
+Toolkit::test(function (): void {
 	$token = Token::create($data = [
 		'access_token' => 1,
 		'refresh_token' => 2,
