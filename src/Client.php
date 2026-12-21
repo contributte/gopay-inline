@@ -21,6 +21,13 @@ use Contributte\GopayInline\Service\PaymentsService;
 class Client
 {
 
+	/** @var array<string, object|null> */
+	private static $services = [
+		'authentication' => null,
+		'accounts' => null,
+		'payments' => null,
+	];
+
 	/** @var Config */
 	private $config;
 
@@ -33,39 +40,14 @@ class Client
 	/** @var Token|null */
 	private $token;
 
-	/** @var array<string, object|null> */
-	private static $services = [
-		'authentication' => null,
-		'accounts' => null,
-		'payments' => null,
-	];
-
 	public function __construct(Config $config)
 	{
 		$this->config = $config;
 	}
 
-	protected function getAuth(): Auth
-	{
-		if ($this->auth === null) {
-			$this->auth = new Oauth2Client($this, $this->getHttp());
-		}
-
-		return $this->auth;
-	}
-
 	public function setAuth(Auth $auth): void
 	{
 		$this->auth = $auth;
-	}
-
-	protected function getHttp(): Http
-	{
-		if ($this->http === null) {
-			$this->http = new HttpClient();
-		}
-
-		return $this->http;
 	}
 
 	public function setHttp(Http $http): void
@@ -150,6 +132,24 @@ class Client
 	public function createAuthenticationService(): AuthenticationService
 	{
 		return new AuthenticationService($this);
+	}
+
+	protected function getAuth(): Auth
+	{
+		if ($this->auth === null) {
+			$this->auth = new Oauth2Client($this, $this->getHttp());
+		}
+
+		return $this->auth;
+	}
+
+	protected function getHttp(): Http
+	{
+		if ($this->http === null) {
+			$this->http = new HttpClient();
+		}
+
+		return $this->http;
 	}
 
 	/**

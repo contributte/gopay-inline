@@ -14,11 +14,12 @@ class Curl implements Io
 		curl_setopt($ch, CURLOPT_URL, $request->getUrl());
 
 		// Set-up headers
-		$headers = $request->getHeaders();
-		array_walk($headers, function (&$item, $key): void {
-			$item = sprintf('%s:%s', $key, $item);
-		});
-		curl_setopt($ch, CURLOPT_HTTPHEADER, array_values($headers));
+		$headers = [];
+		foreach ($request->getHeaders() as $key => $item) {
+			$headers[] = sprintf('%s:%s', $key, $item);
+		}
+
+		curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
 
 		// Set-up others
 		curl_setopt_array($ch, $request->getOpts());

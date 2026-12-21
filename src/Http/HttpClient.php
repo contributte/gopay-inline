@@ -42,6 +42,7 @@ class HttpClient implements Http
 		if (isset($response->data['errors'])) {
 			// GoPay errors
 			$error = $response->data['errors'][0];
+
 			throw new HttpException(HttpException::format($error), $error->error_code);
 		}
 

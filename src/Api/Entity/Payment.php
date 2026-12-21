@@ -221,33 +221,6 @@ class Payment extends AbstractEntity
 	 */
 
 	/**
-	 * @param Item[] $items
-	 * @return mixed[]
-	 */
-	protected function formatItems(array $items): array
-	{
-		// Format items
-		return array_map(function (Item $item) {
-			return $item->toArray();
-		}, $items);
-	}
-
-	/**
-	 * @param Parameter[] $parameters
-	 * @return mixed[]
-	 */
-	protected function formatParameters(array $parameters): array
-	{
-		return array_map(function (Parameter $param) {
-			return $param->toArray();
-		}, $parameters);
-	}
-
-	/**
-	 * ABSTRACT ****************************************************************
-	 */
-
-	/**
 	 * @return mixed[]
 	 */
 	public function toArray(): array
@@ -297,5 +270,30 @@ class Payment extends AbstractEntity
 
 		return $data;
 	}
+
+	/**
+	 * @param Item[] $items
+	 * @return mixed[]
+	 */
+	protected function formatItems(array $items): array
+	{
+		// Format items
+		return array_map(function (Item $item) {
+			return $item->toArray();
+		}, $items);
+	}
+
+	/**
+	 * @param Parameter[] $parameters
+	 * @return mixed[]
+	 */
+	protected function formatParameters(array $parameters): array
+	{
+		return array_map(function (Parameter $param) {
+			return $param->toArray();
+		}, $parameters);
+	}/**
+	 * ABSTRACT ****************************************************************
+	 */
 
 }

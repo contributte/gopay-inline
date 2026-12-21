@@ -69,6 +69,7 @@ class Oauth2Client implements Auth
 		if (isset($response->getData()['errors'])) {
 			// GoPay errors
 			$error = $response->getData()['errors'][0];
+
 			throw new AuthorizationException(AuthorizationException::format($error), $error->error_code);
 		}
 

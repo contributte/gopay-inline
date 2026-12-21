@@ -7,7 +7,6 @@ includes:
 
 parameters:
 	level: 9
-	phpVersion: 70200
 
 	scanDirectories:
 		- src
