@@ -8,13 +8,14 @@ use Contributte\GopayInline\Api\Entity\RecurringPayment;
 use Contributte\GopayInline\Api\Objects\Parameter;
 use Contributte\GopayInline\Api\Objects\Payer;
 use Contributte\GopayInline\Api\Objects\Target;
+use Contributte\Tester\Toolkit;
 use Money\Money;
 use Tester\Assert;
 
 require __DIR__ . '/../../../../bootstrap.php';
 
 // Simple
-test(function (): void {
+Toolkit::test(function (): void {
 	$payment = new RecurringPayment();
 	$payment->setAmount(Money::CZK(0));
 	$payment->setTarget($target = new Target());
@@ -28,7 +29,7 @@ test(function (): void {
 });
 
 // Parameters
-test(function (): void {
+Toolkit::test(function (): void {
 	$payment = new RecurringPayment();
 	$payment->setAmount(Money::CZK(0));
 	$payment->addParameter($p = new Parameter());

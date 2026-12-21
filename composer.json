@@ -20,18 +20,19 @@
     "php": ">=7.2",
     "ext-curl": "*",
     "ext-json": "*",
-    "moneyphp/money": "^3.0|^4.0"
+    "moneyphp/money": "^3.3.3|^4.0"
   },
   "require-dev": {
-    "ninjify/qa": "^0.14",
-    "ninjify/nunjuck": "^0.3",
-    "mockery/mockery": "^1.3.3",
+    "contributte/qa": "^0.3 || ^0.4",
+    "nette/tester": "^2.4",
+    "mockery/mockery": "^1.6",
     "phpstan/phpstan": "^1.8.5",
     "phpstan/phpstan-strict-rules": "^1.4.3",
     "phpstan/phpstan-nette": "^1.1.0",
     "phpstan/phpstan-deprecation-rules": "^1.1.0",
     "nette/di": "^3.0.0",
-    "nette/utils": "^3.0.0 || ^4.0.0"
+    "nette/utils": "^3.0.0 || ^4.0.0",
+    "contributte/tester": "^0.4.1"
   },
   "suggest": {
     "nette/di": "For GopayExtension"

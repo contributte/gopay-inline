@@ -8,12 +8,13 @@ use Contributte\GopayInline\Client;
 use Contributte\GopayInline\Config;
 use Contributte\GopayInline\Exception\HttpException;
 use Contributte\GopayInline\Service\AuthenticationService;
+use Contributte\Tester\Toolkit;
 use Tester\Assert;
 
 require __DIR__ . '/../../../bootstrap.php';
 
 // Valid crendetials
-test(function (): void {
+Toolkit::test(function (): void {
 	$client = new Client(new Config('1', '2', '3'));
 
 	$service = Mockery::mock(AuthenticationService::class, [$client])
@@ -25,7 +26,7 @@ test(function (): void {
 });
 
 // Invalid credentials
-test(function (): void {
+Toolkit::test(function (): void {
 	$client = new Client(new Config('1', '2', '3'));
 
 	$service = Mockery::mock(AuthenticationService::class, [$client])

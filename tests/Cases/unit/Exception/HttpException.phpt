@@ -5,12 +5,13 @@
  */
 
 use Contributte\GopayInline\Exception\HttpException;
+use Contributte\Tester\Toolkit;
 use Tester\Assert;
 
 require __DIR__ . '/../../../bootstrap.php';
 
 // All data
-test(function (): void {
+Toolkit::test(function (): void {
 	$error = (object) [
 		'field' => 'foobar',
 		'error_code' => 400,
@@ -22,7 +23,7 @@ test(function (): void {
 });
 
 // Without field
-test(function (): void {
+Toolkit::test(function (): void {
 	$error = (object) [
 		'error_code' => 400,
 		'scope' => 'validation',
@@ -33,7 +34,7 @@ test(function (): void {
 });
 
 // Without field
-test(function (): void {
+Toolkit::test(function (): void {
 	$error = (object) [
 		'error_code' => 400,
 		'message' => 'Invalid field',
@@ -43,7 +44,7 @@ test(function (): void {
 });
 
 // Without message, with description
-test(function (): void {
+Toolkit::test(function (): void {
 	$error = (object) [
 		'error_code' => 400,
 		'scope' => 'validation',
@@ -54,7 +55,7 @@ test(function (): void {
 });
 
 // With message and description
-test(function (): void {
+Toolkit::test(function (): void {
 	$error = (object) [
 		'scope' => 'G',
 		'error_code' => 111,

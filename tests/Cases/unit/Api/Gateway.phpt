@@ -5,12 +5,13 @@
  */
 
 use Contributte\GopayInline\Api\Gateway;
+use Contributte\Tester\Toolkit;
 use Tester\Assert;
 
 require __DIR__ . '/../../../bootstrap.php';
 
 // Simple
-test(function (): void {
+Toolkit::test(function (): void {
 	Gateway::init(Gateway::TEST);
 	Assert::match('%a%api/oauth2/token', Gateway::getOauth2TokenUrl());
 	Assert::match('%a%sandbox.gopay.com%a%', Gateway::getBaseApiUrl());

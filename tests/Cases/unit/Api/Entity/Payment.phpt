@@ -9,13 +9,14 @@ use Contributte\GopayInline\Api\Objects\Item;
 use Contributte\GopayInline\Api\Objects\Parameter;
 use Contributte\GopayInline\Api\Objects\Payer;
 use Contributte\GopayInline\Api\Objects\Target;
+use Contributte\Tester\Toolkit;
 use Money\Money;
 use Tester\Assert;
 
 require __DIR__ . '/../../../../bootstrap.php';
 
 // Simple
-test(function (): void {
+Toolkit::test(function (): void {
 	$payment = new Payment();
 	$payment->setAmount(Money::CZK(0));
 	$payment->setTarget($target = new Target());
@@ -29,7 +30,7 @@ test(function (): void {
 });
 
 // Amount
-test(function (): void {
+Toolkit::test(function (): void {
 	$payment = new Payment();
 
 	$payment->setAmount(Money::CZK(10000));
@@ -43,7 +44,7 @@ test(function (): void {
 });
 
 // Items
-test(function (): void {
+Toolkit::test(function (): void {
 	$payment = new Payment();
 	$payment->setTarget(new Target());
 	$payment->setAmount(Money::CZK(30000));
@@ -62,7 +63,7 @@ test(function (): void {
 });
 
 // Parameters
-test(function (): void {
+Toolkit::test(function (): void {
 	$payment = new Payment();
 	$payment->setTarget(new Target());
 	$payment->setAmount(Money::CZK(0));
@@ -80,7 +81,7 @@ test(function (): void {
 });
 
 // Preauthorized
-test(function (): void {
+Toolkit::test(function (): void {
 	$payment = new Payment();
 	$payment->setTarget($target = new Target());
 	$payment->setAmount(Money::CZK(0));

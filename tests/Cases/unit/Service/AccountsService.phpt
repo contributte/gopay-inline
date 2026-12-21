@@ -10,12 +10,13 @@ use Contributte\GopayInline\Client;
 use Contributte\GopayInline\Config;
 use Contributte\GopayInline\Http\Response;
 use Contributte\GopayInline\Service\AccountsService;
+use Contributte\Tester\Toolkit;
 use Tester\Assert;
 
 require __DIR__ . '/../../../bootstrap.php';
 
 // Account statement works
-test(function (): void {
+Toolkit::test(function (): void {
 	$client = new Client(new Config('1', '2', '3'));
 
 	$service = Mockery::mock(AccountsService::class, [$client])

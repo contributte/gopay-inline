@@ -79,7 +79,6 @@ class PaymentsService extends AbstractPaymentService
 
 	/**
 	 * @param int|float    $id
-	 * @param float|null   $amount
 	 * @param mixed[]|null $items
 	 */
 	public function capturePayment($id, ?float $amount = null, ?array $items = null): Response

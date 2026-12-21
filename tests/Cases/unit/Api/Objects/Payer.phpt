@@ -6,12 +6,13 @@
 
 use Contributte\GopayInline\Api\Objects\Contact;
 use Contributte\GopayInline\Api\Objects\Payer;
+use Contributte\Tester\Toolkit;
 use Tester\Assert;
 
 require __DIR__ . '/../../../../bootstrap.php';
 
 // Simple
-test(function (): void {
+Toolkit::test(function (): void {
 	$payer = new Payer();
 	$payer->allowedPaymentInstruments = [1, 2, 3];
 	$payer->defaultPaymentInstrument = 1;

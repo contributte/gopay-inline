@@ -10,20 +10,21 @@ use Contributte\GopayInline\Api\Lists\PaymentType;
 use Contributte\GopayInline\Api\Lists\TargetType;
 use Contributte\GopayInline\Api\Objects\Eet;
 use Contributte\GopayInline\Exception\ValidationException;
+use Contributte\Tester\Toolkit;
 use Money\Money;
 use Tester\Assert;
 
 require __DIR__ . '/../../../../bootstrap.php';
 
 // Required fields
-test(function (): void {
+Toolkit::test(function (): void {
 	Assert::throws(function (): void {
 		PaymentFactory::create([]);
 	}, ValidationException::class, '%a%' . implode(', ', PaymentFactory::$required) . '%a%');
 });
 
 // Required callback fields
-test(function (): void {
+Toolkit::test(function (): void {
 	Assert::throws(function (): void {
 		PaymentFactory::create([
 			'amount' => 200,
@@ -39,7 +40,7 @@ test(function (): void {
 });
 
 // Not allowed field
-test(function (): void {
+Toolkit::test(function (): void {
 	$required = [
 		'amount' => Money::CZK(1),
 		'order_number' => '3',
@@ -60,7 +61,7 @@ test(function (): void {
 });
 
 // Simple payment
-test(function (): void {
+Toolkit::test(function (): void {
 	$eet = [
 		'celk_trzba' => Money::CZK(550),
 		'zakl_dan1' => Money::CZK(100),
@@ -118,7 +119,7 @@ test(function (): void {
 });
 
 // Preauthorized payment
-test(function (): void {
+Toolkit::test(function (): void {
 	$data = [
 		'payer' => [
 			'default_payment_instrument' => 'BANK_ACCOUNT',
@@ -168,7 +169,7 @@ test(function (): void {
 });
 
 // Validate order price and items price
-test(function (): void {
+Toolkit::test(function (): void {
 	$data = [
 		'amount' => Money::CZK(200),
 		'order_number' => '3',
@@ -189,7 +190,7 @@ test(function (): void {
 });
 
 // Validate items name
-test(function (): void {
+Toolkit::test(function (): void {
 	$data = [
 		'amount' => Money::CZK(200),
 		'order_number' => '3',
@@ -209,7 +210,7 @@ test(function (): void {
 });
 
 // Turn off validators
-test(function (): void {
+Toolkit::test(function (): void {
 	// Invalid total price and items price
 	$data = [
 		'amount' => Money::CZK(200),
@@ -256,7 +257,7 @@ test(function (): void {
 });
 
 // Validate EET sum and EET tax sum
-test(function (): void {
+Toolkit::test(function (): void {
 	$data = [
 		'amount' => Money::CZK(200),
 		'order_number' => '3',
@@ -284,7 +285,7 @@ test(function (): void {
 });
 
 // Validate EET sum and order sum
-test(function (): void {
+Toolkit::test(function (): void {
 	$data = [
 		'amount' => Money::CZK(100),
 		'order_number' => '3',
@@ -309,7 +310,7 @@ test(function (): void {
 });
 
 // Validate EET sum and order sum (double/float)
-test(function (): void {
+Toolkit::test(function (): void {
 	$data = [
 		'amount' => Money::CZK(17400),
 		'order_number' => '3',
@@ -336,7 +337,7 @@ test(function (): void {
 });
 
 // Validate EET sum and order sum (item without VAT)
-test(function (): void {
+Toolkit::test(function (): void {
 	$data = [
 		'amount' => Money::CZK(27400),
 		'order_number' => '3',

@@ -6,12 +6,13 @@
 
 use Contributte\GopayInline\Api\Gateway;
 use Contributte\GopayInline\Config;
+use Contributte\Tester\Toolkit;
 use Tester\Assert;
 
 require __DIR__ . '/../../bootstrap.php';
 
 // Modes
-test(function (): void {
+Toolkit::test(function (): void {
 	$config = new Config('1', '2', '3');
 	Assert::equal(Config::TEST, $config->getMode());
 
@@ -23,7 +24,7 @@ test(function (): void {
 });
 
 // Gateway
-test(function (): void {
+Toolkit::test(function (): void {
 	$config = new Config('1', '2', '3');
 	Assert::equal(Config::TEST, $config->getMode());
 	Assert::match('%a%sandbox%a%', Gateway::getOauth2TokenUrl());
